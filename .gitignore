@@ -1,0 +1,4 @@
+# Ignore .terraform providers 
+
+.terraform/*
+.terraform
