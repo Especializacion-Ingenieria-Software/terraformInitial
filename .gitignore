@@ -1,4 +1,25 @@
 # Ignore .terraform providers 
 
-.terraform/*
-.terraform
+# Ignorar directorio donde Terraform descarga providers y plugins
+.terraform/
+
+# Ignorar estados de respaldo (solo guardamos el terraform.tfstate principal)
+*.tfstate.backup
+
+# Ignorar crash logs
+crash.log
+crash.*.log
+
+# Ignorar archivos de variables (contienen secretos normalmente)
+*.tfvars
+*.tfvars.json
+
+# Ignorar overrides locales (solo de dev)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Ignorar configuraciones locales de Terraform CLI
+.terraformrc
+terraform.rc
