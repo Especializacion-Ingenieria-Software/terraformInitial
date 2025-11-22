@@ -19,15 +19,15 @@ resource "aws_security_group" "sgr_itm_wordpress" {
 
 ############# EC2 Wordpress Instance #############
 resource "aws_instance" "ec2_itm_wordpress" {
-  ami = var.ec2_wordpress_ami
-  instance_type = var.ec2_wordpress_type
-  count = var.ec2_wordpress_quantity
-  subnet_id = var.ec2_wordpress_subnet_id
-  key_name = var.aws_keypair
-  security_groups = [aws_security_group.sgr_itm_wordpress.id]
-  user_data = var.ec2_wordpress_user_data
+  ami                    = var.ec2_wordpress_ami
+  instance_type          = var.ec2_wordpress_type
+  count                  = var.ec2_wordpress_quantity
+  subnet_id              = var.ec2_wordpress_subnet_id
+  key_name               = var.aws_keypair
+  vpc_security_group_ids = [aws_security_group.sgr_itm_wordpress.id]
+  user_data              = var.ec2_wordpress_user_data
   tags = {
     Name = var.ec2_wordpress_name
   }
-  }
+}
   

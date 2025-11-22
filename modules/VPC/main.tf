@@ -171,12 +171,12 @@ resource "aws_network_acl" "NACL_ITM_VSCode_Public" {
   subnet_ids = [aws_subnet.SUBNET_ITMIaC_1_VSCode.id, aws_subnet.SUBNET_ITMIaC_2_VSCode.id]
 
   egress = [{
-    protocol         = "tcp"
+    protocol         = "-1"
     rule_no          = 100
     action           = "allow"
     cidr_block       = "0.0.0.0/0"
-    from_port        = 1025
-    to_port          = 65535
+    from_port        = 0
+    to_port          = 0
     icmp_code        = null
     icmp_type        = null
     ipv6_cidr_block  = null
