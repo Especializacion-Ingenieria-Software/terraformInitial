@@ -10,16 +10,26 @@ terraform {
     key = "kubernetes/kubernetes.tfstate"
     encrypt = true
     region = "us-east-1"
-    #shared_credentials_files = ["${var.shared_credentials_file}"]
-    shared_credentials_files = ["$HOME/.aws/credentials"]
-    profile = "default"
-    
+
+    # CONFIGURACIÓN LOCAL (comentada porque causa problemas en GitHub Actions)
+    # shared_credentials_files = ["$HOME/.aws/credentials"]
+    # profile = "default"
+
+    # NOTA: Sin estas líneas, Terraform buscará credenciales automáticamente:
+    # - LOCAL: desde ~/.aws/credentials
+    # - GITHUB ACTIONS: desde variables de entorno (AWS_ACCESS_KEY_ID, etc.)
   }
 }
 
 # Configure the AWS Provider
 provider "aws" {
-  region = "${var.aws_region}"
-  shared_credentials_files = ["${var.shared_credentials_file}"]
-  profile = "${var.aws_profile}"
+  region = var.aws_region
+
+  # CONFIGURACIÓN LOCAL (comentada porque causa problemas en GitHub Actions)
+  # shared_credentials_files = ["${var.shared_credentials_file}"]
+  # profile = "${var.aws_profile}"
+
+  # NOTA: Sin estas líneas, el provider buscará credenciales automáticamente:
+  # - LOCAL: desde ~/.aws/credentials con profile "default"
+  # - GITHUB ACTIONS: desde variables de entorno configuradas en GitHub Secrets
 }
